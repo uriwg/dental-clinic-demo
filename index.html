@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קליניקת ד"ר לוי | רפואת שיניים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1C1A;
+    --surface: #16261F;
+    --surface-2: #1D2E27;
+    --ivory: #EDE6D9;
+    --ivory-dim: #B9B2A4;
+    --brass: #C9A063;
+    --sage: #6E9285;
+    --line: rgba(237,230,217,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:'Heebo',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Frank Ruhl Libre',serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;right:0;left:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    background:linear-gradient(to bottom, rgba(15,28,26,0.95), rgba(15,28,26,0));
+    backdrop-filter:blur(4px);
+  }
+  .logo{font-family:'Frank Ruhl Libre',serif;font-size:20px;font-weight:700;letter-spacing:0.5px;}
+  .logo span{color:var(--brass);}
+  .nav-links{display:flex;gap:32px;font-size:15px;color:var(--ivory-dim);}
+  .nav-links a:hover{color:var(--brass);}
+  .nav-cta{
+    border:1px solid var(--brass);color:var(--brass);
+    padding:9px 20px;border-radius:2px;font-size:14px;transition:all .25s ease;
+  }
+  .nav-cta:hover{background:var(--brass);color:var(--bg);}
+  @media (max-width:760px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    position:relative;
+    padding-top:100px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% 15%, rgba(201,160,99,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(110,146,133,0.12), transparent 60%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;width:100%;
+  }
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{
+    color:var(--sage);font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;margin-bottom:24px;
+  }
+  .eyebrow::before{content:'';width:28px;height:1px;background:var(--sage);}
+  .hero h1{
+    font-size:clamp(36px,5.5vw,64px);font-weight:700;line-height:1.15;margin-bottom:24px;
+  }
+  .hero h1 em{font-style:normal;color:var(--brass);}
+  .hero p{color:var(--ivory-dim);font-size:18px;max-width:480px;margin-bottom:36px;}
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brass);color:var(--bg);padding:15px 30px;border-radius:2px;
+    font-weight:600;font-size:15px;display:inline-block;transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,160,99,0.25);}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--ivory);padding:15px 30px;border-radius:2px;font-size:15px;
+    transition:border-color .25s ease;
+  }
+  .btn-ghost:hover{border-color:var(--brass);}
+
+  /* signature element: appointment ring visual */
+  .ring-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:6px;
+    padding:36px;position:relative;
+  }
+  .ring-wrap{display:flex;align-items:center;gap:24px;margin-bottom:28px;}
+  .ring{
+    width:96px;height:96px;border-radius:50%;
+    background:conic-gradient(var(--brass) 0deg 252deg, rgba(237,230,217,0.08) 252deg 360deg);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .ring-inner{
+    width:74px;height:74px;border-radius:50%;background:var(--surface);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .ring-inner .num{font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--brass);}
+  .ring-inner .lbl{font-size:10px;color:var(--ivory-dim);}
+  .ring-text .t1{font-size:14px;color:var(--ivory-dim);margin-bottom:4px;}
+  .ring-text .t2{font-family:'Frank Ruhl Libre',serif;font-size:20px;}
+  .slot-list{border-top:1px solid var(--line);padding-top:20px;}
+  .slot{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px;}
+  .slot .day{color:var(--ivory-dim);}
+  .slot .time{color:var(--sage);font-weight:600;}
+
+  /* SECTIONS */
+  section{padding:110px 0;position:relative;}
+  .section-head{margin-bottom:56px;max-width:600px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);font-weight:700;}
+  .section-head p{color:var(--ivory-dim);margin-top:16px;font-size:16px;}
+
+  /* services */
+  .services{background:var(--surface);}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:800px){.service-grid{grid-template-columns:1fr;}}
+  .service-item{background:var(--surface);padding:40px 32px;}
+  .service-item .n{font-family:'Frank Ruhl Libre',serif;color:var(--brass);font-size:14px;margin-bottom:18px;}
+  .service-item h3{font-size:21px;margin-bottom:12px;font-weight:500;}
+  .service-item p{color:var(--ivory-dim);font-size:15px;}
+
+  /* trust strip */
+  .trust{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-item{text-align:center;flex:1;min-width:140px;}
+  .trust-item .big{font-family:'Frank Ruhl Libre',serif;font-size:38px;color:var(--brass);}
+  .trust-item .small{color:var(--ivory-dim);font-size:13px;margin-top:6px;}
+
+  /* testimonial */
+  .quote-block{max-width:700px;margin:0 auto;text-align:center;}
+  .quote-block .mark{font-family:'Frank Ruhl Libre',serif;font-size:70px;color:var(--brass);opacity:0.4;line-height:0.5;}
+  .quote-block p{font-family:'Frank Ruhl Libre',serif;font-size:24px;line-height:1.6;margin:24px 0;}
+  .quote-block .who{color:var(--sage);font-size:14px;}
+
+  /* CTA */
+  .cta-section{
+    background:var(--surface-2);border-radius:8px;margin:0 32px;padding:70px 40px;text-align:center;
+    max-width:1036px;margin-inline:auto;
+  }
+  .cta-section h2{font-size:clamp(26px,4vw,38px);margin-bottom:16px;}
+  .cta-section p{color:var(--ivory-dim);margin-bottom:32px;}
+
+  footer{padding:50px 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--ivory-dim);font-size:14px;}
+
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">קליניקת ד"ר <span>לוי</span></div>
+  <div class="nav-links">
+    <a href="#services">טיפולים</a>
+    <a href="#about">אודות</a>
+    <a href="#testimonial">המלצות</a>
+  </div>
+  <a href="#cta" class="nav-cta">קביעת תור</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">רפואת שיניים פרטית · תל אביב</div>
+      <h1>חיוך שאתם<br><em>לא מסתירים</em>.</h1>
+      <p>טיפול שיניים מדויק, ללא לחץ וללא המתנה מיותרת. ד"ר לוי וצוות הקליניקה מלווים אתכם מהבדיקה הראשונה ועד התוצאה שרציתם.</p>
+      <div class="btn-row">
+        <a href="#cta" class="btn-primary">קביעת תור עכשיו</a>
+        <a href="#services" class="btn-ghost">הטיפולים שלנו</a>
+      </div>
+    </div>
+    <div class="ring-card">
+      <div class="ring-wrap">
+        <div class="ring"><div class="ring-inner"><span class="num">70%</span><span class="lbl">פנוי השבוע</span></div></div>
+        <div class="ring-text">
+          <div class="t1">זמינות תורים</div>
+          <div class="t2">השבוע הקרוב</div>
+        </div>
+      </div>
+      <div class="slot-list">
+        <div class="slot"><span class="day">יום ראשון</span><span class="time">09:30 · 14:00</span></div>
+        <div class="slot"><span class="day">יום שלישי</span><span class="time">11:00 · 16:30</span></div>
+        <div class="slot"><span class="day">יום חמישי</span><span class="time">10:15</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">התחומים שלנו</div>
+      <h2>טיפול אחד, פתרון שלם</h2>
+      <p>מהבדיקה השגרתית ועד שיקום מורכב — הכל תחת קורת גג אחת, עם אותו צוות שמכיר אתכם.</p>
+    </div>
+  </div>
+  <div class="service-grid">
+    <div class="service-item"><div class="n">01</div><h3>ניקוי ומניעה</h3><p>בדיקות תקופתיות וניקוי אבנית, כדי שהבעיות הקטנות לא יהפכו לגדולות.</p></div>
+    <div class="service-item"><div class="n">02</div><h3>יישור שקוף</h3><p>יישור שיניים דיסקרטי למבוגרים ולנוער, במעקב דיגיטלי לאורך כל התהליך.</p></div>
+    <div class="service-item"><div class="n">03</div><h3>השתלות ושיקום</h3><p>השתלות שיניים וכתרים בטכנולוגיה חדשה, עם תכנון תלת־ממדי מראש.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="trust">
+      <div class="trust-item"><div class="big">18</div><div class="small">שנות ותק בקליניקה</div></div>
+      <div class="trust-item"><div class="big">4,200+</div><div class="small">מטופלים מרוצים</div></div>
+      <div class="trust-item"><div class="big">4.9</div><div class="small">דירוג ממוצע</div></div>
+      <div class="trust-item"><div class="big">24h</div><div class="small">מענה לפניות דחופות</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonial">
+  <div class="wrap quote-block">
+    <div class="mark">"</div>
+    <p>הגעתי אחרי שנים שנמנעתי מטיפולי שיניים מרוב פחד. הצוות פשוט ידע לגרום לי להרגיש בטוחה, בלי כאב ובלי דרמה.</p>
+    <div class="who">— מיכל א׳, מטופלת מאז 2021</div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-section">
+      <h2>נשמח לראות אתכם מחייכים</h2>
+      <p>השאירו פרטים ונחזור אליכם עוד היום לתיאום התור הראשון.</p>
+      <a href="tel:+97230000000" class="btn-primary">התקשרו עכשיו: 03-000-0000</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>קליניקת ד"ר לוי © 2026 · רחוב הרופאים 12, תל אביב</div>
+  <div>אתר לדוגמה · נבנה על ידי Claude</div>
+</footer>
+
+</body>
+</html>
